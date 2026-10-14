@@ -18,7 +18,7 @@ services:
       - LOGLEVEL=${LOGLEVEL}
       - REMINDER_TIMES=${REMINDER_TIMES}
       - INSTANT_WELCOME=${INSTANT_WELCOME}
-      - WELCOMER_TIMES=${WELCOMER_TIMES}
+      - WELCOME_TIMES=${WELCOME_TIMES}
     volumes:
       - state:/home/.local 
     networks:
