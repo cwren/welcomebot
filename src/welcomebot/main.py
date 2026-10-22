@@ -45,8 +45,8 @@ def loop(my_config):
     welcomer = motd.MotDCommand(my_config, bot, bot_store)
     commander = cnc.CNCCommand(my_config, bot_store, reminder, welcomer)
 
-    bot.register(commander, groups=[my_config.welcome_cnc]) # monitor other groups
-    bot.register(welcomer) # monitor other groups
+    bot.register(commander, groups=[my_config.welcome_cnc], priority=1) # monitor other groups
+    bot.register(welcomer, priority=0) # monitor other groups
 
     bot.scheduler.add_job(lubdub, trigger="interval", seconds=60, coalesce=True, max_instances=1)
     bot.scheduler.add_job(
